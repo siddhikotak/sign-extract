@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="320" viewBox="0 0 700 320">
+  <defs>
+    <!-- Pastel paper: pink fading into blue, with a soft lit corner. -->
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbe2ef" />
+      <stop offset="50%" stop-color="#ede6fb" />
+      <stop offset="100%" stop-color="#d9e6fb" />
+    </linearGradient>
+    <radialGradient id="light" cx="28%" cy="22%" r="90%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="700" height="320" fill="url(#paper)" />
+  <rect width="700" height="320" fill="url(#light)" />
+  <!-- Blue ballpoint signature on the colored paper -->
+  <g fill="none" stroke="#1f3aa6" stroke-linecap="round" stroke-linejoin="round">
+    <path
+      d="M72 204 C 100 114, 140 107, 133 183 C 127 240, 156 133, 192 153
+         C 224 171, 198 219, 234 204 C 260 193, 258 153, 280 153
+         C 310 153, 294 215, 330 201 C 370 185, 358 125, 408 135
+         C 452 144, 428 227, 478 201 C 528 175, 508 127, 568 157"
+      stroke-width="6"
+    />
+    <path d="M118 244 C 250 222, 440 222, 600 236" stroke-width="3" opacity="0.85" />
+    <path d="M568 157 C 608 139, 622 159, 606 183" stroke-width="6" />
+  </g>
+</svg>

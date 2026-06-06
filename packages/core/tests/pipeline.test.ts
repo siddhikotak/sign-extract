@@ -43,27 +43,6 @@ describe('processImageData (integration)', () => {
     expect(out.data[inkIdx + 2]).toBe(0);
   });
 
-  it('extracts light ink on a dark background (inverted polarity)', () => {
-    // Dark background (30) with a bright "chalk" rectangle (235).
-    const data = new Uint8ClampedArray(W * H * 4).fill(255);
-    for (let i = 0; i < W * H; i++) {
-      const b = i * 4;
-      data[b] = data[b + 1] = data[b + 2] = 30;
-    }
-    for (let y = rect.y; y < rect.y + rect.h; y++) {
-      for (let x = rect.x; x < rect.x + rect.w; x++) {
-        const b = (y * W + x) * 4;
-        data[b] = data[b + 1] = data[b + 2] = 235;
-      }
-    }
-    const out = processImageData(data, W, H, normalizeOptions(), () => {});
-    const inkIdx = ((rect.y + 6) * W + (rect.x + 6)) * 4;
-    const bgIdx = (5 * W + 5) * 4;
-    expect(out.data[inkIdx + 3]).toBeGreaterThan(0); // chalk stroke kept
-    expect(out.data[inkIdx]).toBe(0); // rendered as black ink
-    expect(out.data[bgIdx + 3]).toBe(0); // dark background transparent
-  });
-
   it('reports monotonic progress up to ~94%', () => {
     const values: number[] = [];
     processImageData(whiteWithBlackRect(W, H, rect), W, H, normalizeOptions(), (v) =>

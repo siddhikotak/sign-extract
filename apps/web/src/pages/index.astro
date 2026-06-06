@@ -61,7 +61,33 @@ const features = [
   <main>
     <!-- Hero + demo on a glowing backdrop -->
     <section class="hero-bg relative overflow-hidden">
-      <div class="mx-auto max-w-5xl px-4 pt-16 pb-8 text-center sm:pt-24">
+      <!-- Playful hand-drawn doodles (decorative only) -->
+      <div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+        <svg
+          class="doodle-float absolute left-[7%] top-28 h-7 w-16 text-brand-400"
+          style="--r:-10deg"
+          viewBox="0 0 64 16"
+        >
+          <path class="doodle" d="M2 9 Q 10 1 18 9 T 34 9 T 50 9 T 62 9"></path>
+        </svg>
+        <svg
+          class="doodle-float absolute right-[8%] top-24 h-7 w-16 text-brand-300"
+          style="--r:8deg; animation-delay:.7s"
+          viewBox="0 0 64 16"
+        >
+          <path class="doodle" d="M2 9 Q 10 1 18 9 T 34 9 T 50 9 T 62 9"></path>
+        </svg>
+        <svg class="absolute left-[9%] top-[80%] h-5 w-12 text-slate-300" viewBox="0 0 48 12">
+          <path class="doodle" d="M2 10 Q 9 1 16 10"></path>
+          <path class="doodle" d="M24 10 Q 31 1 38 10"></path>
+        </svg>
+        <svg class="absolute right-[9%] top-[80%] h-5 w-12 text-slate-300" viewBox="0 0 48 12">
+          <path class="doodle" d="M2 10 Q 9 1 16 10"></path>
+          <path class="doodle" d="M24 10 Q 31 1 38 10"></path>
+        </svg>
+      </div>
+
+      <div class="relative mx-auto max-w-5xl px-4 pt-16 pb-8 text-center sm:pt-24">
         <span
           class="inline-flex items-center gap-2 rounded-full border border-brand-600/20 bg-white/70 px-3.5 py-1.5 text-xs font-semibold text-brand-700 shadow-sm backdrop-blur"
         >
@@ -72,7 +98,17 @@ const features = [
           class="mx-auto mt-6 max-w-4xl text-5xl font-extrabold leading-[1.05] tracking-tight text-slate-900 sm:text-7xl"
         >
           Clean signatures,<br class="hidden sm:block" />
-          <span class="text-gradient">straight from a photo</span>
+          <span class="relative inline-block">
+            <span class="text-gradient">straight from a photo</span>
+            <svg
+              class="absolute -bottom-2 left-0 h-3 w-full text-brand-500/70 sm:-bottom-3 sm:h-4"
+              viewBox="0 0 300 12"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path class="doodle" d="M3 8 C 70 3 150 2 220 6 C 255 8 280 5 297 7"></path>
+            </svg>
+          </span>
         </h1>
         <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600 sm:text-xl">
           Remove the paper, the shadows and the background. Keep only the ink, as a crisp
@@ -92,17 +128,26 @@ const features = [
             <span class="font-mono text-sm">npm i signextract</span>
           </a>
         </div>
-      </div>
 
-      <!-- Live demo, embedded in a floating card -->
-      <div id="demo-anchor" class="mx-auto max-w-5xl px-4 pb-20">
-        <div
-          class="rounded-3xl border border-slate-200/80 bg-white/80 p-4 shadow-2xl shadow-slate-400/20 ring-1 ring-black/5 backdrop-blur-sm sm:p-6"
-        >
-          <Demo />
+        <div class="mt-5 flex items-center justify-center gap-2 text-slate-500">
+          <svg class="h-6 w-9 -rotate-6 text-brand-500" viewBox="0 0 40 24" aria-hidden="true">
+            <path class="doodle" d="M37 4 C 21 2 9 8 6 18"></path>
+            <path class="doodle" d="M3 11 L6 19 L14 16"></path>
+          </svg>
+          <span class="font-hand text-2xl">
+            <span class="text-brand-600">no upload</span> - it all runs on your device
+          </span>
         </div>
       </div>
     </section>
+    <!-- Live demo, embedded in a floating card -->
+    <div id="demo-anchor" class="mx-auto max-w-5xl px-4 pb-20">
+      <div
+        class="rounded-3xl border border-slate-200/80 bg-white/80 p-4 shadow-2xl shadow-slate-400/20 ring-1 ring-black/5 backdrop-blur-sm sm:p-6"
+      >
+        <Demo />
+      </div>
+    </div>
 
     <!-- Features -->
     <section class="mx-auto max-w-5xl px-4 py-16">
@@ -122,7 +167,19 @@ const features = [
     <!-- How it works -->
     <section class="bg-slate-50 py-16">
       <div class="mx-auto max-w-4xl px-4">
-        <h2 class="text-center text-2xl font-bold text-slate-900">How it works</h2>
+        <h2 class="text-center text-2xl font-bold text-slate-900">
+          <span class="relative inline-block">
+            How it works
+            <svg
+              class="absolute -bottom-2 left-0 h-2.5 w-full text-brand-500/70"
+              viewBox="0 0 200 10"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path class="doodle" d="M2 6 C 50 2 150 2 198 6"></path>
+            </svg>
+          </span>
+        </h2>
         <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
           {
             steps.map((s) => (
@@ -141,7 +198,19 @@ const features = [
 
     <!-- Install / usage -->
     <section id="install" class="mx-auto max-w-3xl px-4 py-16">
-      <h2 class="text-center text-2xl font-bold text-slate-900">Use it in your project</h2>
+      <h2 class="text-center text-2xl font-bold text-slate-900">
+        <span class="relative inline-block">
+          Use it in your project
+          <svg
+            class="absolute -bottom-2 left-0 h-2.5 w-full text-brand-500/70"
+            viewBox="0 0 200 10"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path class="doodle" d="M2 6 C 50 2 150 2 198 6"></path>
+          </svg>
+        </span>
+      </h2>
       <p class="mt-2 text-center text-slate-500">
         One function. Works with any bundler that supports ES modules.
       </p>

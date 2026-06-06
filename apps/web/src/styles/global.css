@@ -10,6 +10,7 @@
   --color-brand-700: #1d4ed8;
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', monospace;
+  --font-hand: 'Caveat', 'Comic Sans MS', ui-rounded, cursive;
 }
 
 html {
@@ -40,6 +41,35 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Hand-drawn doodle decorations: thin, rounded, slightly playful strokes. */
+.doodle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A floating doodle that gently bobs, so the page feels alive (respects
+   reduced-motion). */
+@keyframes doodle-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(var(--r, 0deg));
+  }
+}
+.doodle-float {
+  animation: doodle-bob 5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .doodle-float {
+    animation: none;
+  }
 }
 
 /* Checkerboard used behind transparent results so the cut-out is obvious. */
