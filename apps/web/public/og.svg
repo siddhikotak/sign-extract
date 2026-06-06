@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0b1120" />
+  <text x="80" y="270" font-family="Inter, sans-serif" font-size="76" font-weight="800" fill="#ffffff">
+    sign<tspan fill="#818cf8">extract</tspan>
+  </text>
+  <text x="80" y="350" font-family="Inter, sans-serif" font-size="38" fill="#cbd5e1">
+    Clean signatures, straight from a photo.
+  </text>
+  <text x="80" y="410" font-family="Inter, sans-serif" font-size="28" fill="#64748b">
+    100% in-browser · transparent PNG · zero dependencies
+  </text>
+  <path
+    d="M80 500 C 160 440, 220 560, 300 500 C 360 455, 400 540, 470 500 C 540 460, 560 540, 640 505"
+    fill="none" stroke="#818cf8" stroke-width="7" stroke-linecap="round" />
+</svg>

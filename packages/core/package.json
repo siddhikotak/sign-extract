@@ -1,0 +1,57 @@
+{
+  "name": "signextract",
+  "version": "0.1.0",
+  "description": "Zero-dependency, in-browser library that extracts clean signatures from photos and scans as transparent PNGs.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "signature",
+    "signature-extraction",
+    "image-processing",
+    "background-removal",
+    "transparent-png",
+    "canvas",
+    "web-worker",
+    "otsu",
+    "browser",
+    "frontend"
+  ],
+  "author": "Siddhi Kotak",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siddhikotak/signextract.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/siddhikotak/signextract#readme",
+  "bugs": {
+    "url": "https://github.com/siddhikotak/signextract/issues"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.1"
+  }
+}

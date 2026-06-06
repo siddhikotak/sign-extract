@@ -1,0 +1,285 @@
+---
+// Client-side interactive demo. All processing happens in the browser via the
+// `signextract` package (which itself offloads to a Web Worker).
+const samples = [
+  { id: 'white', label: 'White paper', src: '/samples/white-paper.svg' },
+  { id: 'aged', label: 'Aged paper', src: '/samples/aged-paper.svg' },
+  { id: 'blue', label: 'Blue ink', src: '/samples/blue-ink.svg' },
+];
+---
+
+<section id="demo" class="mx-auto w-full max-w-5xl px-4">
+  <!-- Drop zone -->
+  <div
+    id="dropzone"
+    role="button"
+    tabindex="0"
+    aria-label="Upload a signature image"
+    class="group relative cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/60 p-10 text-center transition-colors hover:border-brand-400 hover:bg-brand-500/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+  >
+    <input id="file-input" type="file" accept="image/*" class="hidden" />
+    <div class="pointer-events-none space-y-3">
+      <div class="text-4xl">✍️</div>
+      <p class="text-lg font-semibold text-slate-800">Drop a signature image</p>
+      <p class="text-sm text-slate-500">
+        or <span class="font-medium text-brand-600">click to browse</span> · paste from clipboard (⌘/Ctrl
+        + V)
+      </p>
+    </div>
+  </div>
+
+  <!-- Samples -->
+  <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
+    <span class="text-slate-500">No image? Try a sample:</span>
+    {
+      samples.map((s) => (
+        <button
+          type="button"
+          data-sample={s.src}
+          class="rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-slate-700 transition hover:border-brand-400 hover:text-brand-600"
+        >
+          {s.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- Controls -->
+  <div
+    id="controls"
+    class="mt-6 hidden grid-cols-1 gap-6 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2"
+  >
+    <label class="block text-sm">
+      <span class="mb-1 flex justify-between font-medium text-slate-700">
+        Sensitivity <span id="threshold-val" class="text-slate-400">0</span>
+      </span>
+      <input
+        id="threshold"
+        type="range"
+        min="-60"
+        max="60"
+        value="0"
+        class="w-full accent-brand-600"
+      />
+      <span class="text-xs text-slate-400">Higher keeps fainter ink</span>
+    </label>
+    <label class="block text-sm">
+      <span class="mb-1 flex justify-between font-medium text-slate-700">
+        Despeckle <span id="cleanup-val" class="text-slate-400">2</span>
+      </span>
+      <input id="cleanup" type="range" min="0" max="20" value="2" class="w-full accent-brand-600" />
+      <span class="text-xs text-slate-400">Removes tiny noise blobs</span>
+    </label>
+  </div>
+
+  <!-- Progress -->
+  <div id="progress-wrap" class="mt-6 hidden">
+    <div class="mb-1 flex justify-between text-sm text-slate-600">
+      <span class="flex items-center gap-2">
+        <span
+          class="inline-block h-3 w-3 animate-spin rounded-full border-2 border-brand-500 border-t-transparent"
+        ></span>
+        Processing…
+      </span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="h-2 overflow-hidden rounded-full bg-slate-200">
+      <div
+        id="progress-bar"
+        class="h-full w-0 rounded-full bg-brand-600 transition-all duration-200"
+      >
+      </div>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div
+    id="error"
+    class="mt-6 hidden rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+  >
+  </div>
+
+  <!-- Before / After -->
+  <div id="results" class="mt-8 hidden grid-cols-1 gap-6 md:grid-cols-2">
+    <figure class="overflow-hidden rounded-xl border border-slate-200">
+      <figcaption
+        class="border-b border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-600"
+      >
+        Original
+      </figcaption>
+      <div class="flex min-h-[220px] items-center justify-center bg-white p-4">
+        <img id="before-img" alt="Original signature" class="max-h-80 max-w-full object-contain" />
+      </div>
+    </figure>
+
+    <figure class="overflow-hidden rounded-xl border border-slate-200">
+      <figcaption
+        class="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-600"
+      >
+        <span>Cleaned (transparent)</span>
+        <span id="timing" class="text-xs font-normal text-slate-400"></span>
+      </figcaption>
+      <div class="checkerboard flex min-h-[220px] items-center justify-center p-4">
+        <img id="after-img" alt="Cleaned signature" class="max-h-80 max-w-full object-contain" />
+      </div>
+    </figure>
+  </div>
+
+  <!-- Download -->
+  <div id="download-wrap" class="mt-6 hidden justify-center">
+    <a
+      id="download"
+      download="signature.png"
+      class="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-brand-500"
+    >
+      ⬇ Download clean PNG
+    </a>
+  </div>
+</section>
+
+<script>
+  import { extractSignature, toObjectURL, type ExtractResult } from 'signextract';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+  const dropzone = $('dropzone');
+  const fileInput = $<HTMLInputElement>('file-input');
+  const controls = $('controls');
+  const thresholdInput = $<HTMLInputElement>('threshold');
+  const cleanupInput = $<HTMLInputElement>('cleanup');
+  const thresholdVal = $('threshold-val');
+  const cleanupVal = $('cleanup-val');
+  const progressWrap = $('progress-wrap');
+  const progressBar = $('progress-bar');
+  const progressPct = $('progress-pct');
+  const errorBox = $('error');
+  const results = $('results');
+  const beforeImg = $<HTMLImageElement>('before-img');
+  const afterImg = $<HTMLImageElement>('after-img');
+  const timing = $('timing');
+  const downloadWrap = $('download-wrap');
+  const downloadLink = $<HTMLAnchorElement>('download');
+
+  let currentSource: Blob | null = null;
+  let beforeUrl: string | null = null;
+  let afterUrl: string | null = null;
+  let busy = false;
+
+  const show = (el: HTMLElement, display = 'block') => (el.style.display = display);
+  const hide = (el: HTMLElement) => (el.style.display = 'none');
+
+  function revoke(url: string | null) {
+    if (url) URL.revokeObjectURL(url);
+  }
+
+  async function run(source: Blob) {
+    if (busy) return;
+    busy = true;
+    currentSource = source;
+
+    revoke(beforeUrl);
+    beforeUrl = URL.createObjectURL(source);
+    beforeImg.src = beforeUrl;
+
+    hide(errorBox);
+    show(controls, 'grid');
+    show(results, 'grid');
+    show(progressWrap);
+    progressBar.style.width = '0%';
+    progressPct.textContent = '0%';
+    afterImg.removeAttribute('src');
+    hide(downloadWrap);
+
+    try {
+      const start = performance.now();
+      const result: ExtractResult = await extractSignature(source, {
+        thresholdAdjust: Number(thresholdInput.value),
+        cleanup: Number(cleanupInput.value),
+        onProgress(p) {
+          progressBar.style.width = `${p}%`;
+          progressPct.textContent = `${Math.round(p)}%`;
+        },
+      });
+      timing.textContent = `${Math.round(performance.now() - start)} ms · ${result.width}×${result.height}`;
+
+      revoke(afterUrl);
+      afterUrl = toObjectURL(result);
+      afterImg.src = afterUrl;
+      downloadLink.href = afterUrl;
+      show(downloadWrap, 'flex');
+    } catch (err) {
+      errorBox.textContent = err instanceof Error ? err.message : 'Processing failed.';
+      show(errorBox);
+    } finally {
+      hide(progressWrap);
+      busy = false;
+    }
+  }
+
+  function handleFiles(files: FileList | null | undefined) {
+    const file = files?.[0];
+    if (file && file.type.startsWith('image/')) run(file);
+  }
+
+  // --- Drag & drop ---
+  dropzone.addEventListener('click', () => fileInput.click());
+  dropzone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+  fileInput.addEventListener('change', () => handleFiles(fileInput.files));
+
+  ['dragenter', 'dragover'].forEach((evt) =>
+    dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-brand-500', 'bg-brand-500/10');
+    }),
+  );
+  ['dragleave', 'drop'].forEach((evt) =>
+    dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-brand-500', 'bg-brand-500/10');
+    }),
+  );
+  dropzone.addEventListener('drop', (e) => handleFiles((e as DragEvent).dataTransfer?.files));
+
+  // --- Paste ---
+  document.addEventListener('paste', (e) => {
+    const items = (e as ClipboardEvent).clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        const file = item.getAsFile();
+        if (file) run(file);
+        return;
+      }
+    }
+  });
+
+  // --- Samples ---
+  document.querySelectorAll<HTMLButtonElement>('[data-sample]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const src = btn.dataset.sample!;
+      const blob = await (await fetch(src)).blob();
+      run(blob);
+    });
+  });
+
+  // --- Live re-process on control change ---
+  let debounce: number | undefined;
+  const reprocess = () => {
+    thresholdVal.textContent = thresholdInput.value;
+    cleanupVal.textContent = cleanupInput.value;
+    window.clearTimeout(debounce);
+    debounce = window.setTimeout(() => currentSource && run(currentSource), 250);
+  };
+  thresholdInput.addEventListener('input', reprocess);
+  cleanupInput.addEventListener('input', reprocess);
+
+  window.addEventListener('beforeunload', () => {
+    revoke(beforeUrl);
+    revoke(afterUrl);
+  });
+</script>

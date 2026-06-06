@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="320" viewBox="0 0 700 320">
+  <defs>
+    <radialGradient id="aged" cx="40%" cy="35%" r="95%">
+      <stop offset="0%" stop-color="#f3e7c9" />
+      <stop offset="55%" stop-color="#e8d4a8" />
+      <stop offset="100%" stop-color="#cdb076" />
+    </radialGradient>
+  </defs>
+  <rect width="700" height="320" fill="url(#aged)" />
+  <!-- Faint coffee-stain shadow to stress background estimation -->
+  <ellipse cx="540" cy="120" rx="120" ry="80" fill="#b89a5e" opacity="0.25" />
+  <g fill="none" stroke="#2a1f12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 200 C 100 120, 140 115, 132 185 C 126 240, 155 140, 190 158
+             C 222 175, 196 222, 232 206 C 258 195, 256 158, 278 158
+             C 308 158, 292 218, 328 204 C 368 188, 356 132, 406 142
+             C 450 151, 426 232, 476 204 C 524 178, 506 132, 566 160"
+          stroke-width="6" />
+    <path d="M110 246 C 250 226, 440 226, 600 238" stroke-width="3" opacity="0.8" />
+  </g>
+</svg>

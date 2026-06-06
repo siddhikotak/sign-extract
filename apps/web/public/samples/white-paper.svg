@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="320" viewBox="0 0 700 320">
+  <defs>
+    <!-- Uneven lighting: a soft bright spot top-left fading to a shadow bottom-right -->
+    <radialGradient id="light" cx="30%" cy="25%" r="90%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#f1efe9" />
+      <stop offset="100%" stop-color="#d8d4cb" />
+    </radialGradient>
+  </defs>
+  <rect width="700" height="320" fill="url(#light)" />
+  <!-- Signature ink -->
+  <g fill="none" stroke="#15130f" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 210 C 95 110, 135 100, 130 180 C 126 245, 150 130, 185 150
+             C 215 167, 190 220, 225 205 C 250 194, 250 150, 270 150
+             C 300 150, 285 215, 320 200 C 360 183, 350 120, 400 130
+             C 445 139, 420 230, 470 200 C 520 170, 500 120, 560 150"
+          stroke-width="6" />
+    <path d="M120 240 C 250 218, 430 218, 600 232" stroke-width="3" opacity="0.85" />
+    <path d="M560 150 C 600 130, 615 150, 600 175" stroke-width="6" />
+  </g>
+</svg>
