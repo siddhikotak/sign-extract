@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="320" viewBox="0 0 700 320">
+  <defs>
+    <radialGradient id="board" cx="35%" cy="30%" r="95%">
+      <stop offset="0%" stop-color="#1b2330" />
+      <stop offset="60%" stop-color="#121823" />
+      <stop offset="100%" stop-color="#0a0e16" />
+    </radialGradient>
+  </defs>
+  <rect width="700" height="320" fill="url(#board)" />
+  <!-- Light "chalk / gel pen" signature on the dark background -->
+  <g fill="none" stroke="#f4f6fb" stroke-linecap="round" stroke-linejoin="round">
+    <path
+      d="M70 205 C 98 112, 138 105, 132 182 C 126 240, 156 132, 192 154
+         C 224 172, 198 220, 234 205 C 260 194, 258 154, 280 154
+         C 310 154, 294 216, 330 202 C 370 186, 358 126, 408 136
+         C 452 145, 428 228, 478 202 C 528 176, 508 128, 568 158"
+      stroke-width="6"
+      opacity="0.95"
+    />
+    <path d="M120 244 C 250 222, 440 222, 600 236" stroke-width="3" opacity="0.8" />
+    <path d="M568 158 C 608 140, 622 160, 606 184" stroke-width="6" opacity="0.95" />
+  </g>
+</svg>
