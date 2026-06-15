@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@signextract/web"]
+  "ignore": ["@sign-extract/web"]
 }

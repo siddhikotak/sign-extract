@@ -1,5 +1,5 @@
 {
-  "name": "signextract",
+  "name": "sign-extract",
   "version": "0.1.0",
   "description": "Zero-dependency, in-browser library that extracts clean signatures from photos and scans as transparent PNGs.",
   "type": "module",
@@ -42,12 +42,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/siddhikotak/signextract.git",
+    "url": "https://github.com/siddhikotak/sign-extract.git",
     "directory": "packages/core"
   },
-  "homepage": "https://github.com/siddhikotak/signextract#readme",
+  "homepage": "https://github.com/siddhikotak/sign-extract#readme",
   "bugs": {
-    "url": "https://github.com/siddhikotak/signextract/issues"
+    "url": "https://github.com/siddhikotak/sign-extract/issues"
   },
   "devDependencies": {
     "tsup": "^8.4.0",

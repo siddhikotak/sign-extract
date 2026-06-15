@@ -1,10 +1,10 @@
 /**
- * signextract - extract clean, transparent signature PNGs from photos and scans,
+ * sign-extract - extract clean, transparent signature PNGs from photos and scans,
  * entirely in the browser. Zero runtime dependencies.
  *
  * @example
  * ```ts
- * import { extractSignature, toObjectURL } from 'signextract';
+ * import { extractSignature, toObjectURL } from 'sign-extract';
  *
  * const result = await extractSignature(file);
  * img.src = toObjectURL(result);          // preview

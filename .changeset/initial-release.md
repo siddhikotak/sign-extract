@@ -1,5 +1,5 @@
 ---
-'signextract': minor
+'sign-extract': minor
 ---
 
 Initial release: in-browser signature extraction.

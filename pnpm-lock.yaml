@@ -23,7 +23,7 @@ importers:
 
   apps/web:
     dependencies:
-      signextract:
+      sign-extract:
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:

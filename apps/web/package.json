@@ -1,5 +1,5 @@
 {
-  "name": "@signextract/web",
+  "name": "@sign-extract/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "lint": "astro check"
   },
   "dependencies": {
-    "signextract": "workspace:*"
+    "sign-extract": "workspace:*"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",

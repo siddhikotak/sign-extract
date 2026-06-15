@@ -1,6 +1,6 @@
 ---
 // Client-side interactive demo. All processing happens in the browser via the
-// `signextract` package (which itself offloads to a Web Worker).
+// `sign-extract` package (which itself offloads to a Web Worker).
 const samples = [
   { id: 'white', label: 'White paper', src: '/samples/white-paper.svg' },
   { id: 'aged', label: 'Aged paper', src: '/samples/aged-paper.svg' },
@@ -144,7 +144,7 @@ const samples = [
 </section>
 
 <script>
-  import { extractSignature, toObjectURL, type ExtractResult } from 'signextract';
+  import { extractSignature, toObjectURL, type ExtractResult } from 'sign-extract';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 

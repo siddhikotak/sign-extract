@@ -31,10 +31,10 @@ jobs:
         run: pnpm -r build
 
       - name: Type check
-        run: pnpm --filter signextract lint
+        run: pnpm --filter sign-extract lint
 
       - name: Unit tests
-        run: pnpm --filter signextract test
+        run: pnpm --filter sign-extract test
 
       - name: Format check
         run: pnpm format:check

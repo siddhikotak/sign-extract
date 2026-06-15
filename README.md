@@ -1,9 +1,9 @@
-# signextract
+# sign-extract
 
 > Extract clean, transparent-background signature PNGs from photos and scans -
 > entirely in the browser.
 
-`signextract` removes the paper, shadows and background from a photographed or
+`sign-extract` removes the paper, shadows and background from a photographed or
 scanned signature and gives you back **black ink on a transparent PNG**. It runs
 100% client-side, offloads the heavy pixel work to a **Web Worker**, and ships
 **zero runtime dependencies**.
@@ -14,7 +14,7 @@ scanned signature and gives you back **black ink on a transparent PNG**. It runs
 
 Pasting a signature into a PDF or contract usually means a grey box of paper
 around the ink. The usual fixes (Photoshop, an online "background remover" that
-uploads your signature to a server) are slow or privacy-hostile. `signextract`
+uploads your signature to a server) are slow or privacy-hostile. `sign-extract`
 does it locally in milliseconds.
 
 ## Highlights
@@ -28,14 +28,14 @@ does it locally in milliseconds.
 ## Install
 
 ```bash
-npm install signextract
-# or: pnpm add signextract / yarn add signextract
+npm install sign-extract
+# or: pnpm add sign-extract / yarn add sign-extract
 ```
 
 ## Usage
 
 ```ts
-import { extractSignature, toObjectURL } from 'signextract';
+import { extractSignature, toObjectURL } from 'sign-extract';
 
 // `input` can be a File, Blob, ImageData, ImageBitmap, <img>, <canvas>,
 // ArrayBuffer, data URL, http(s) URL, or base64 string.
@@ -157,8 +157,8 @@ See [docs/benchmarks.md](docs/benchmarks.md) for numbers.
 ## Repository layout
 
 ```
-signextract/
-├── packages/core   → the `signextract` npm package
+sign-extract/
+├── packages/core   → the `sign-extract` npm package
 └── apps/web        → Astro demo site (the landing page + live demo)
 ```
 
@@ -167,7 +167,7 @@ signextract/
 ```bash
 pnpm install
 pnpm -r build        # build the package
-pnpm --filter @signextract/web dev   # run the demo at localhost:4321
+pnpm --filter @sign-extract/web dev   # run the demo at localhost:4321
 pnpm test            # run unit tests
 ```
 

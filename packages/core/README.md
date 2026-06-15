@@ -1,22 +1,22 @@
-# signextract
+# sign-extract
 
 > Extract clean, transparent-background signature PNGs from photos and scans -
 > entirely in the browser. Zero dependencies.
 
-`signextract` removes the paper, shadows and background from a photographed or
+`sign-extract` removes the paper, shadows and background from a photographed or
 scanned signature and returns **black ink on a transparent PNG**. It runs 100%
 client-side and offloads the heavy pixel work to a **Web Worker**.
 
 ## Install
 
 ```bash
-npm install signextract
+npm install sign-extract
 ```
 
 ## Usage
 
 ```ts
-import { extractSignature, toObjectURL } from 'signextract';
+import { extractSignature, toObjectURL } from 'sign-extract';
 
 const result = await extractSignature(file);
 img.src = toObjectURL(result);
@@ -89,7 +89,7 @@ Use `toObjectURL(result)` (a thin `URL.createObjectURL` wrapper) to preview or d
 
 `grayscale → heavy background blur → high-pass subtraction → Otsu threshold →
 auto-invert → cleanup → render`. See the
-[full write-up and benchmarks](https://github.com/siddhikotak/signextract#documentation).
+[full write-up and benchmarks](https://github.com/siddhikotak/sign-extract#documentation).
 
 ## License
 

@@ -1,5 +1,5 @@
 /**
- * Public type definitions for signextract.
+ * Public type definitions for sign-extract.
  *
  * The API is intentionally tiny: one function, one options object, one result.
  */

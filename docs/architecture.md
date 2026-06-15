@@ -1,6 +1,6 @@
 # Architecture
 
-`signextract` is a small, layered library. Each module does one thing and the
+`sign-extract` is a small, layered library. Each module does one thing and the
 data flows in one direction. There is no shared mutable state and no DOM access
 in the core algorithm, which keeps it testable and worker-safe.
 

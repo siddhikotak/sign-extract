@@ -1,7 +1,7 @@
 {
-  "name": "signextract-monorepo",
+  "name": "sign-extract-monorepo",
   "private": true,
-  "description": "Monorepo for signextract: extract clean, transparent signature PNGs from photos and scans, fully in the browser.",
+  "description": "Monorepo for sign-extract: extract clean, transparent signature PNGs from photos and scans, fully in the browser.",
   "scripts": {
     "build": "pnpm -r build",
     "dev": "pnpm -r --parallel dev",

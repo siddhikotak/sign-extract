@@ -7,7 +7,7 @@ interface Props {
 }
 
 const {
-  title = 'signextract - Clean signature extraction in the browser',
+  title = 'sign-extract - Clean signature extraction in the browser',
   description = 'Extract clean, transparent-background signature PNGs from photos and scans. 100% client-side, zero dependencies, framework agnostic.',
 } = Astro.props;
 
@@ -51,7 +51,7 @@ const ogImage = new URL('/og.svg', Astro.site);
       set:html={JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
-        name: 'signextract',
+        name: 'sign-extract',
         applicationCategory: 'MultimediaApplication',
         operatingSystem: 'Any (web browser)',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

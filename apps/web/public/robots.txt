@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://signextract.dev/sitemap-index.xml
+Sitemap: https://sign-extract.dev/sitemap-index.xml

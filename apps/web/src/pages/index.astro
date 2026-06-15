@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Demo from '../components/Demo.astro';
 
-const repo = 'https://github.com/siddhikotak/signextract';
+const repo = 'https://github.com/siddhikotak/sign-extract';
 
 const features = [
   ['🔒', '100% in-browser', 'Images never leave the device. No upload, no server, works offline.'],
@@ -63,7 +63,7 @@ const options = [
   <header class="sticky top-0 z-30 border-b border-slate-200/60 bg-white/75 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
       <a href="/" class="text-lg font-bold tracking-tight">
-        sign<span class="text-brand-600">extract</span>
+        sign-<span class="text-brand-600">extract</span>
       </a>
       <nav class="flex items-center gap-1 text-sm font-medium text-slate-600 sm:gap-2">
         <a
@@ -154,7 +154,7 @@ const options = [
             id="copy-install"
             class="relative rounded-xl border border-slate-300 bg-white/70 px-7 py-3.5 font-semibold text-slate-700 backdrop-blur transition hover:border-slate-400 hover:bg-white"
           >
-            <span class="font-mono text-sm">npm i signextract</span>
+            <span class="font-mono text-sm">npm i sign-extract</span>
             <span
               id="copied-msg"
               class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-md bg-slate-900 px-2.5 py-1 text-xs font-medium text-white opacity-0 shadow-sm transition-opacity duration-200"
@@ -219,10 +219,10 @@ const options = [
       <div class="mt-6 overflow-x-auto rounded-xl bg-slate-900 p-5 text-sm text-slate-100">
         <pre
           class="font-mono leading-relaxed"><code><span class="text-slate-500"># install</span>
-npm install signextract
+npm install sign-extract
 
 <span class="text-slate-500">// use</span>
-<span class="text-brand-400">import</span> {'{ extractSignature, toObjectURL }'} <span class="text-brand-400">from</span> <span class="text-emerald-400">'signextract'</span>;
+<span class="text-brand-400">import</span> {'{ extractSignature, toObjectURL }'} <span class="text-brand-400">from</span> <span class="text-emerald-400">'sign-extract'</span>;
 
 <span class="text-brand-400">const</span> image = <span class="text-brand-400">await</span> extractSignature(file, {'{'}
   thresholdAdjust: <span class="text-amber-300">0</span>,  <span class="text-slate-500">// + keeps fainter ink, - strips more</span>
@@ -290,7 +290,7 @@ img.src = toObjectURL(image);   <span class="text-slate-500">// transparent PNG<
     <!-- Footer -->
     <footer class="border-t border-slate-200 py-10 text-center text-sm text-slate-500">
       <p>
-        signextract · MIT License ·
+        sign-extract · MIT License ·
         <a href={repo} class="text-brand-600 hover:underline" target="_blank" rel="noopener">
           GitHub
         </a>
@@ -306,7 +306,7 @@ img.src = toObjectURL(image);   <span class="text-slate-500">// transparent PNG<
 
     copyBtn?.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText('npm i signextract');
+        await navigator.clipboard.writeText('npm i sign-extract');
       } catch {
         // Clipboard API blocked (e.g. insecure context) - ignore.
       }
