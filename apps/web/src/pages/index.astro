@@ -10,6 +10,52 @@ const features = [
   ['🧩', 'Framework agnostic', 'No React, no dependencies. Works with any (or no) framework.'],
   ['🪶', 'Tiny', 'A few KB gzipped. Tree-shakeable ESM with full TypeScript types.'],
 ];
+
+// Every option `extractSignature(input, options?)` accepts. All are optional.
+const options = [
+  {
+    name: 'maxWidth',
+    type: 'number',
+    def: '800',
+    desc: 'The image is resized so its width is at most this many pixels before any processing (height scales to keep the aspect ratio). Inputs wider than this are downscaled; narrower inputs are left as-is. The returned PNG is this width too. Processing time grows with pixel count, so a smaller value runs faster.',
+  },
+  {
+    name: 'thresholdAdjust',
+    type: 'number',
+    def: '0',
+    desc: 'Offset added to the auto-computed (Otsu) brightness threshold that splits ink from background, on a 0-255 scale. 0 uses the auto value. Positive values classify more pixels as ink (keeps faint strokes, but more noise); negative values keep only the darkest pixels. Useful range is about -40 to 40.',
+  },
+  {
+    name: 'cleanup',
+    type: 'number',
+    def: '0',
+    desc: 'Minimum size, in pixels, of a connected group of ink pixels to keep. After thresholding, any blob of touching ink pixels smaller than this is removed. 0 disables it. 2-8 clears isolated specks/noise; setting it too high can delete real detail like the dot on an "i".',
+  },
+  {
+    name: 'blurRadius',
+    type: "number | 'auto'",
+    def: "'auto'",
+    desc: 'Radius (in pixels) of the blur used to estimate the page background, which is then subtracted to isolate the ink. Must be larger than your stroke width: too small and strokes get treated as background and fade; too large and broad stains/shadows survive. "auto" derives it from the image size.',
+  },
+  {
+    name: 'invert',
+    type: "'auto' | boolean",
+    def: "'auto'",
+    desc: 'Whether to flip the ink/background mask. "auto" flips it when the detected ink covers more than ~50% of the image, which means foreground and background were swapped. true always flips, false never does.',
+  },
+  {
+    name: 'useWorker',
+    type: 'boolean',
+    def: 'true',
+    desc: 'When true, the pixel pipeline runs in a Web Worker so the main thread (and your UI) stays responsive. If a Worker cannot be created (e.g. server-side rendering, or a strict CSP), it automatically runs on the calling thread instead. Set false to force same-thread processing.',
+  },
+  {
+    name: 'onProgress',
+    type: '(pct: number) => void',
+    def: '-',
+    desc: 'Called repeatedly during processing with a number from 0 to 100. Use it to drive a progress bar. It runs on the calling thread, not inside the worker.',
+  },
+];
 ---
 
 <Layout>
@@ -153,7 +199,7 @@ const features = [
     </section>
 
     <!-- Install / usage -->
-    <section id="install" class="mx-auto max-w-3xl px-4 py-16">
+    <section id="install" class="mx-auto max-w-4xl px-4 py-16">
       <h2 class="text-center text-2xl font-bold text-slate-900">
         <span class="relative inline-block">
           Use it in your project
@@ -178,8 +224,66 @@ npm install signextract
 <span class="text-slate-500">// use</span>
 <span class="text-brand-400">import</span> {'{ extractSignature, toObjectURL }'} <span class="text-brand-400">from</span> <span class="text-emerald-400">'signextract'</span>;
 
-<span class="text-brand-400">const</span> image = <span class="text-brand-400">await</span> extractSignature(file, {'{'} cleanup: <span class="text-amber-300">2</span> {'}'});
-img.src = toObjectURL(image);   <span class="text-slate-500">// transparent PNG</span></code></pre>
+<span class="text-brand-400">const</span> image = <span class="text-brand-400">await</span> extractSignature(file, {'{'}
+  thresholdAdjust: <span class="text-amber-300">0</span>,  <span class="text-slate-500">// + keeps fainter ink, - strips more</span>
+  cleanup: <span class="text-amber-300">2</span>,          <span class="text-slate-500">// remove noise blobs smaller than 2px</span>
+{'}'});
+
+img.src = toObjectURL(image);   <span class="text-slate-500">// transparent PNG</span>
+<span class="text-slate-500">// image.blob · image.imageData · image.width · image.height</span></code></pre>
+      </div>
+
+      <!-- API reference -->
+      <div class="mt-12">
+        <h3 class="text-lg font-bold text-slate-900">API reference</h3>
+        <p class="mt-2 text-sm text-slate-500">
+          <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[13px] text-slate-700"
+            >extractSignature(input, options?)</code
+          > resolves to <code
+            class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[13px] text-slate-700"
+            >{'{ blob, imageData, width, height }'}</code
+          >. <code class="font-mono text-[13px] text-slate-700">input</code> may be a File, Blob, ImageData,
+          ImageBitmap, &lt;img&gt;, &lt;canvas&gt;, ArrayBuffer, a data URL, an http(s) URL, or base64.
+          Every option below is optional:
+        </p>
+
+        <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-slate-500">
+              <tr>
+                <th class="px-4 py-2.5 font-medium">Option</th>
+                <th class="px-4 py-2.5 font-medium">Type</th>
+                <th class="px-4 py-2.5 font-medium">Default</th>
+                <th class="px-4 py-2.5 font-medium">What it does</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {
+                options.map((o) => (
+                  <tr class="align-top">
+                    <td class="px-4 py-3 font-mono text-[13px] font-medium whitespace-nowrap text-brand-700">
+                      {o.name}
+                    </td>
+                    <td class="px-4 py-3 font-mono text-xs whitespace-nowrap text-slate-500">
+                      {o.type}
+                    </td>
+                    <td class="px-4 py-3 font-mono text-xs whitespace-nowrap text-slate-500">
+                      {o.def}
+                    </td>
+                    <td class="px-4 py-3 text-slate-600">{o.desc}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-4 text-sm text-slate-500">
+          The result's <code class="font-mono text-[13px] text-slate-700">blob</code> is a transparent
+          <code class="font-mono text-[13px] text-slate-700">image/png</code> (black ink only). Use
+          <code class="font-mono text-[13px] text-slate-700">toObjectURL(result)</code> to preview or
+          download it.
+        </p>
       </div>
     </section>
 
